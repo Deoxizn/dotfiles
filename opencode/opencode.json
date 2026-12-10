@@ -18,5 +18,8 @@
     "lsp": "allow",
     "doom_loop": "allow",
     "skill": "allow"
-  }
+  },
+  "instructions": [
+    "/home/devi/.config/opencode/levakhva-soul.md"
+  ]
 }

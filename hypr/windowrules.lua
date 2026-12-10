@@ -12,7 +12,7 @@ hl.window_rule({ match = { title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.
 -- Media player floating (follows native resolution)
 hl.window_rule({ match = { class = "^(mpv)$", title = "negative:^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" }, float = true, center = true })
 
-hl.window_rule({ match = { class = "^(app\\.fastfetch)$" }, float = true, size = { "1910", "720" }, center = true })
+hl.window_rule({ match = { class = "^(app\\.fastfetch)$" }, float = true, size = { "1850", "735" }, center = true })
 
 -- Opacity Overrides, restored from CachyOS dotfiles (hypr/config/windowrules.lua).
 -- The Hexciri port dropped this whole section, which is why games and browsers

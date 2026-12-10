@@ -8,13 +8,16 @@
 -- settings own the labels now.
 
 -- Monitor pinning: WS 1-5 on DP-4 (ASUS), WS 6-10 on HDMI-A-2 (Dell
--- portrait). default + persistent so the workspaces always exist on
--- their monitors.
+-- portrait). persistent so the workspaces always exist on their monitors;
+-- only the first one on each monitor is its default. Hyprland uses the
+-- first default rule it sees, and a saved workspace layout can register
+-- a rule for another id earlier in the load, so marking them all default
+-- lets that workspace steal the boot workspace.
 for i = 1, 5 do
-    hl.workspace_rule({ workspace = tostring(i), monitor = "DP-4", default = true, persistent = true })
+    hl.workspace_rule({ workspace = tostring(i), monitor = "DP-4", default = (i == 1), persistent = true })
 end
 for i = 6, 10 do
-    hl.workspace_rule({ workspace = tostring(i), monitor = "HDMI-A-2", default = true, persistent = true })
+    hl.workspace_rule({ workspace = tostring(i), monitor = "HDMI-A-2", default = (i == 6), persistent = true })
 end
 
 -- App pins (classic ids).
