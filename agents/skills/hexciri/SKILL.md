@@ -16,6 +16,10 @@ Hexciri 2.0 is a public Linux distro built on EndeavourOS no-DE, Hyprland plus Q
 - **Updates are unattended after the initial confirmation.** No Y/n prompts anywhere in the pipeline.
 - **Re-runs and re-forks must preserve shell settings, theme, shell.json, and user settings.**
 
+## Privileged commands (agents)
+
+When a command needs root: try `sudo -n <cmd>` first. If that fails for password, rerun as `pkexec <cmd>` so the polkit prompt pops for Devi to approve, with a long timeout while the prompt is open. Never run bare sudo, it hangs on a password prompt nobody sees. Never report "needs sudo, run it yourself" without trying pkexec first. Exceptions: yay/AUR builds never run as root, `hexciri pkg aur add` stays user-side; package installs use `pkexec /usr/bin/hexciri-pkg-add <pkgs>`.
+
 ## Repo layout
 
 - `v2/install.sh` — base installer. Core packages run before units. Edits to base install.sh are only for things that must exist before Core packages runs (e.g. the hyprgraphics/hyprtoolkit/hyprland-guiutils chain). Everything else goes in units.
